@@ -125,7 +125,7 @@ def layout(*, title, description, path, body, aktif="", jsonld=None, og_type="we
 <body>
 <header class="kepala">
   <div class="wadah">
-    <a class="merek" href="/">{LOGO}<span class="merek-nama">Konveksi Hasan<small>Seragam sekolah TK</small></span></a>
+    <a class="merek" href="/">{LOGO}<span class="merek-nama">Konveksi Hasan<small>Seragam TK dan PAUD</small></span></a>
     <nav class="nav" aria-label="Menu utama">{nav_html}
       <a class="tombol tombol-wa tombol-kecil" href="{WA_LINK}" target="_blank" rel="noopener">{WA_ICON} WhatsApp</a>
     </nav>
@@ -269,7 +269,7 @@ def halaman_post(post, semua_post):
         terkait = ('<section class="terkait"><h2>Artikel lainnya</h2><ul>' + "".join(
             f'<li><a href="/blog/{p["slug"]}/">{esc(p["title"])}</a></li>' for p in lain) + "</ul></section>")
     body = f"""<article class="artikel">
-  <div class="wadah">
+  <div class="wadah artikel-tata">
     <div class="artikel-isi">
       <nav class="remah" aria-label="Remah roti"><a href="/">Beranda</a> / <a href="/blog/">Blog</a></nav>
       <h1>{esc(post['title'])}</h1>
@@ -283,6 +283,20 @@ def halaman_post(post, semua_post):
       <p class="artikel-balik">Lihat juga: <a href="/#produk">detail seragam nasional TK</a> dan <a href="/#cara-pesan">cara pesan</a>.</p>
       {terkait}
     </div>
+    <aside class="artikel-samping" aria-label="Info pemesanan">
+      <div class="kartu-pesan">
+        <p class="kp-judul">Pesan seragam di Konveksi Hasan</p>
+        <dl>
+          <dt>Harga</dt><dd>Rp70.000 sampai Rp100.000 per set (atasan dan bawahan)</dd>
+          <dt>Minimal order</dt><dd>25 pcs</dd>
+          <dt>Lama produksi</dt><dd>3 minggu sampai 1 bulan</dd>
+          <dt>Dijahit di</dt><dd>Juwiring, Klaten</dd>
+          <dt>Jam buka</dt><dd>Setiap hari, 09.00 sampai 19.00 WIB</dd>
+        </dl>
+        <a class="tombol tombol-wa" href="{WA_LINK}" target="_blank" rel="noopener">{WA_ICON} Minta penawaran</a>
+        <a class="kp-model" href="/#model-lain">Lihat contoh model</a>
+      </div>
+    </aside>
   </div>
 </article>"""
     jsonld = [{

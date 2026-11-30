@@ -299,6 +299,61 @@ p { margin: 0 0 1em; }
   .label-gantung .lg-harga { font-size: 1.7rem; }
 }
 
+/* ---------- Penyempurnaan tata letak (Nov 2026) ---------- */
+/* FAQ + kartu lokasi */
+.faq-tata { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; }
+.kartu-lokasi {
+  position: relative; margin-top: 64px; padding: 28px 26px 26px; background: var(--kertas);
+  border: 2px dashed var(--garis); border-radius: 22px;
+}
+.kartu-lokasi::before {
+  content: ""; position: absolute; top: -12px; left: 26px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--merah); box-shadow: 0 0 0 5px var(--kapur);
+}
+.kartu-lokasi h3 { margin: 0 0 10px; color: var(--biru); font-size: var(--step-1); }
+.kartu-lokasi p { color: var(--tinta-2); margin: 0 0 14px; }
+.kartu-lokasi .kl-jam { color: var(--tinta); }
+.kl-tombol { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* CTA akhir jadi pita kuning */
+.cta-akhir { background: var(--kapur); }
+.cta-akhir .wadah {
+  background: var(--kuning); border-radius: 28px; padding: 44px 48px;
+  background-image: repeating-linear-gradient(90deg, var(--biru) 0 10px, transparent 10px 20px);
+  background-size: calc(100% - 96px) 2px; background-repeat: no-repeat; background-position: 48px 18px;
+  background-color: var(--kuning);
+}
+.cta-akhir h2 { color: var(--biru); max-width: 22ch; }
+.cta-akhir p { margin: 10px 0 0; color: var(--tinta); max-width: 52ch; }
+
+/* Artikel: kolom isi + kartu pesan yang menempel saat digulir */
+.artikel-tata { display: grid; grid-template-columns: minmax(0, var(--teks)) 300px; gap: 56px; justify-content: space-between; align-items: start; }
+.artikel-samping { position: sticky; top: 96px; margin-top: 120px; }
+.kartu-pesan {
+  background: var(--kertas); border-radius: 22px; padding: 24px 22px 22px;
+  border-top: 8px solid var(--kuning); box-shadow: 0 1px 0 var(--garis), 0 18px 40px -28px rgba(31, 58, 104, .45);
+}
+.kp-judul { font-family: var(--font-judul); font-weight: 800; font-size: 1.25rem; line-height: 1.2; color: var(--biru); margin: 0 0 14px; }
+.kartu-pesan dl { margin: 0 0 18px; }
+.kartu-pesan dt { font-size: var(--step--1); color: var(--tinta-2); }
+.kartu-pesan dd { margin: 2px 0 12px; font-weight: 600; font-size: .98rem; }
+.kartu-pesan .tombol { width: 100%; justify-content: center; }
+.kp-model { display: block; text-align: center; margin-top: 12px; font-size: var(--step--1); color: var(--biru); }
+.artikel-foto img { max-width: 520px; }
+
+@media (min-width: 1025px) { .artikel-isi .kotak-cta { display: none; } }
+@media (max-width: 1024px) {
+  .artikel-tata { grid-template-columns: minmax(0, 1fr); }
+  .artikel-samping { display: none; }
+}
+@media (max-width: 900px) {
+  .faq-tata { grid-template-columns: 1fr; gap: 8px; }
+  .kartu-lokasi { margin-top: 32px; }
+}
+@media (max-width: 640px) {
+  .cta-akhir .wadah { padding: 36px 24px 28px; background-size: calc(100% - 48px) 2px; background-position: 24px 16px; border-radius: 22px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .label-gantung { animation: none; transform: rotate(-3deg); }
