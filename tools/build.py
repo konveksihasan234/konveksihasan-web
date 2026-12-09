@@ -48,11 +48,11 @@ WA_ICON = (
 
 LOGO = (
     '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">'
-    '<circle cx="20" cy="20" r="19" fill="#1F3A68"/>'
+    '<circle cx="20" cy="20" r="19" fill="#1B3F8F"/>'
     '<path d="M11 14 L16 11 Q20 14 24 11 L29 14 L33 19 L30 22 L27 20 L27 30 L13 30 L13 20 '
     'L10 22 L7 19 Z" fill="#fff"/>'
-    '<path d="M16 11 Q20 14 24 11 L23 16 L20 14 L17 16 Z" fill="#FFC845"/>'
-    '<path d="M15 27 h10" stroke="#E2403A" stroke-width="1.6" stroke-dasharray="2 2"/>'
+    '<path d="M16 11 Q20 14 24 11 L23 16 L20 14 L17 16 Z" fill="#FFCB2E"/>'
+    '<path d="M15 27 h10" stroke="#F0533F" stroke-width="1.6" stroke-dasharray="2 2"/>'
     '</svg>'
 )
 
@@ -80,7 +80,7 @@ def layout(*, title, description, path, body, aktif="", jsonld=None, og_type="we
     url = SITE + path
     og_image = og_image or OG_DEFAULT
     robots = "noindex, follow" if noindex else "index, follow, max-image-preview:large, max-snippet:-1"
-    nav = [("/", "Beranda", "beranda"), ("/#produk", "Produk", "produk"),
+    nav = [("/#model", "Model", "model"), ("/#produk", "Harga", "produk"),
            ("/#cara-pesan", "Cara pesan", "cara"), ("/blog/", "Blog", "blog")]
     nav_html = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if key == aktif else ""}>{label}</a>'
@@ -114,12 +114,11 @@ def layout(*, title, description, path, body, aktif="", jsonld=None, og_type="we
 <meta name="twitter:description" content="{esc(description)}">
 <meta name="twitter:image" content="{og_image}">
 {extra_head}
-<meta name="theme-color" content="#1F3A68">
+<meta name="theme-color" content="#1B3F8F">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v={CSS_VER}">
 {ld}</head>
 <body>
@@ -152,7 +151,8 @@ def layout(*, title, description, path, body, aktif="", jsonld=None, og_type="we
       <div>
         <h3>Menu</h3>
         <ul>
-          <li><a href="/#produk">Produk</a></li>
+          <li><a href="/#model">Model seragam</a></li>
+          <li><a href="/#produk">Harga dan ketentuan</a></li>
           <li><a href="/#cara-pesan">Cara pesan</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/#faq">Pertanyaan umum</a></li>
@@ -338,18 +338,18 @@ def foto_produk():
     # ilustrasi sementara sampai foto produk dikirim
     return """<svg viewBox="0 0 360 300" role="img" aria-label="Ilustrasi tumpukan seragam terlipat">
   <rect x="40" y="210" width="280" height="56" rx="10" fill="#fff" stroke="#1F3A68" stroke-width="3"/>
-  <path d="M150 210 l30 18 l30 -18" fill="#1F3A68"/>
+  <path d="M150 210 l30 18 l30 -18" fill="#1B3F8F"/>
   <rect x="56" y="150" width="248" height="58" rx="10" fill="#fff" stroke="#1F3A68" stroke-width="3"/>
-  <path d="M152 150 l28 18 l28 -18" fill="#1F3A68"/>
+  <path d="M152 150 l28 18 l28 -18" fill="#1B3F8F"/>
   <rect x="72" y="92" width="216" height="56" rx="10" fill="#fff" stroke="#1F3A68" stroke-width="3"/>
-  <path d="M154 92 l26 17 l26 -17" fill="#1F3A68"/>
+  <path d="M154 92 l26 17 l26 -17" fill="#1B3F8F"/>
   <path d="M84 132 h192 M68 192 h224 M52 250 h256" stroke="#C9D3E3" stroke-width="2" stroke-dasharray="6 6"/>
   <g transform="translate(262 70) rotate(12)">
-    <rect x="0" y="0" width="64" height="40" rx="6" fill="#FFC845" stroke="#1F3A68" stroke-width="2"/>
+    <rect x="0" y="0" width="64" height="40" rx="6" fill="#FFCB2E" stroke="#1F3A68" stroke-width="2"/>
     <circle cx="12" cy="20" r="4" fill="#DCE6F5" stroke="#1F3A68" stroke-width="1.5"/>
     <path d="M24 15 h30 M24 25 h20" stroke="#1F3A68" stroke-width="2.5" stroke-linecap="round"/>
   </g>
-  <path d="M30 60 q40 -30 80 0 t80 0" fill="none" stroke="#E2403A" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round"/>
+  <path d="M30 60 q40 -30 80 0 t80 0" fill="none" stroke="#F0533F" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round"/>
 </svg>"""
 
 
